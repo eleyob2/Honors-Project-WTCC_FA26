@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MindMetrics honors project poster: a privacy-first habit tracker and study of missing data.">
+  <title>MindMetrics | Honors Project Poster</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <main class="poster" id="poster">
+      <header class="masthead">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">M</div>
+          <div>
+            <h1>MindMetrics</h1>
+            <p class="tagline">A privacy-first tracker and study of missing data</p>
+          </div>
+        </div>
+        <div class="student"><strong>Honors Project | Java</strong><br>Student: Elnatan Teaghes</div>
+      </header>
+
+      <section class="content" aria-label="Interactive project overview">
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand The question section">
+          <h2><span class="num">1</span> The Question</h2>
+          <p><strong>How do missing or unevenly logged days affect weekly habit summaries, and how can a tracker make that uncertainty clear?</strong></p>
+          <p>People may miss days when recording daily habits. A report that hides those gaps can make its averages hard to interpret.</p>
+          <div class="callout"><strong>Project aim:</strong> build a Java tool that records everyday routines and shows how simulated missing logs change the summaries.</div>
+        </article>
+
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand The application section">
+          <h2><span class="num">2</span> The Application</h2>
+          <p>MindMetrics is a Java desktop app where multiple people create profiles or log in with unique user IDs. Each account keeps its own daily records.</p>
+          <div class="features">
+            <div class="feature">Local accounts<span>Unique user IDs</span></div>
+            <div class="feature">Account switching<span>Log out, then select or create</span></div>
+            <div class="feature">Separate records<span>One CSV file per account</span></div>
+            <div class="feature">Reports<span>Current user's 7-day summary and study</span></div>
+          </div>
+          <div class="callout">Logging out returns to the account screen; it does not delete saved records. Profiles are local and not password-protected.</div>
+        </article>
+
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand Object-oriented design section">
+          <h2><span class="num">3</span> Object-Oriented Design</h2>
+          <p><strong>UserAccount</strong> identifies a profile. Its repository resolves a separate CSV file, while one <strong>DailyLog</strong> groups measurements for each date.</p>
+          <div class="features">
+            <div class="feature">UserAccount<span>Unique profile ID</span></div>
+            <div class="feature">UserAccountRepository<span>Creates and finds profiles</span></div>
+            <div class="feature">TrackerService<span>Active account's records</span></div>
+            <div class="feature">DailyLog + analytics<span>Validated entries and reports</span></div>
+          </div>
+          <div class="callout">The design uses composition: each profile owns its daily records, and each daily record holds all measures for that date.</div>
+        </article>
+
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand How the study works section">
+          <h2><span class="num">4</span> How the Study Works</h2>
+          <p>The logged-in user's CSV records form the baseline. The app masks selected rows to simulate missed logging, then compares the masked summaries with that user's unmasked baseline.</p>
+          <div class="flow" aria-label="Study process">
+            <div class="step">Load current<br>CSV records</div><div class="arrow" aria-hidden="true">›</div>
+            <div class="step">Mask days<br>by pattern</div><div class="arrow" aria-hidden="true">›</div>
+            <div class="step">Compare<br>averages</div><div class="arrow" aria-hidden="true">›</div>
+            <div class="step">Show coverage<br>and error</div>
+          </div>
+          <div class="coverage"><span>Scattered<br>74.1% kept</span><span>Weekends<br>70.4% kept</span><span>Latest 7<br>74.1% kept</span></div>
+          <p><strong>Measures:</strong> sleep, exercise, water, study, stress, and mood.</p>
+        </article>
+
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand Imported sample snapshot section">
+          <h2><span class="num">5</span> Imported Sample Snapshot</h2>
+          <p><strong>27 sample records</strong> span Nov 11–Dec 8, 2026. Nov 26 has no entry. On first launch, these legacy records are preserved and imported into the separate <code>legacy</code> profile.</p>
+          <div class="stats">
+            <div class="stat"><strong>6.96 h</strong><span>Mean sleep</span></div>
+            <div class="stat"><strong>47.78 min</strong><span>Mean exercise</span></div>
+            <div class="stat"><strong>1,833 mL</strong><span>Mean water</span></div>
+            <div class="stat"><strong>3.30 h</strong><span>Mean study</span></div>
+            <div class="stat"><strong>2.96 / 5</strong><span>Mean stress rating</span></div>
+            <div class="stat"><strong>2.67 / 5</strong><span>Mean mood rating</span></div>
+          </div>
+          <div class="callout">Masking scenarios report observed means and zero-filled means, each with its absolute difference from the active account's baseline.</div>
+        </article>
+
+        <article class="card interactive" tabindex="0" role="button" aria-label="Expand Interpretation and limits section">
+          <h2><span class="num">6</span> Interpretation &amp; Limits</h2>
+          <ul>
+            <li>Coverage shows how many records support a summary.</li>
+            <li>An observed average can shift when certain dates are missing.</li>
+            <li>Zero-filling treats a missing log as a real zero and can distort an average.</li>
+            <li>Masking existing records cannot reveal what unlogged days contained.</li>
+            <li>User IDs select local profiles; they are not passwords, and profile files are not encrypted.</li>
+          </ul>
+          <div class="callout"><strong>Educational reflection only.</strong> Ratings are subjective; summaries are descriptive, not medical advice or evidence of cause and effect. Protect local files on shared computers.</div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span><strong>MindMetrics</strong> · Java honors project</span>
+        <span>Click a section to expand · double-click it to zoom back out · Esc closes</span>
+        <span>Student: Your Name</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="sectionDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-top">
+      <span id="dialogTitle">Expanded poster section</span>
+      <button class="close-button" type="button" id="closeDialog">Zoom out ×</button>
+    </div>
+    <div id="expandedContent"></div>
+    <p class="hint">Double-click this expanded section or press Escape to return to the full poster.</p>
+  </dialog>
+</body>
+</html>

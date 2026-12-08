@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title description">
+  <title id="title">MindMetrics UML class diagram with local user accounts</title>
+  <desc id="description">Class diagram for the Swing application, account repository and profiles, per-account CSV repository, tracker service, daily log model, weekly analytics, and missing-data study.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#596781"/>
+    </marker>
+    <style>
+      .bg{fill:#f5f7fc}.title{font:700 34px 'Segoe UI',Arial,sans-serif;fill:#17243b}.subtitle{font:16px 'Segoe UI',Arial,sans-serif;fill:#52627a}
+      .box{fill:#fff;stroke:#cdd6e8;stroke-width:2;rx:14}.head{fill:#303bbd}.head2{fill:#11766b}.name{font:700 20px 'Segoe UI',Arial,sans-serif;fill:#fff}.stereo{font:italic 13px 'Segoe UI',Arial,sans-serif;fill:#e7eaff}
+      .member{font:15px Consolas,'Courier New',monospace;fill:#263550}.divider{stroke:#dce3f0;stroke-width:1.5}.rel{fill:none;stroke:#596781;stroke-width:2.2;marker-end:url(#arrow)}.relDash{fill:none;stroke:#596781;stroke-width:2;stroke-dasharray:8 7;marker-end:url(#arrow)}
+      .relText{font:14px 'Segoe UI',Arial,sans-serif;fill:#45536b;paint-order:stroke;stroke:#f5f7fc;stroke-width:5px;stroke-linejoin:round}.cardShadow{filter:drop-shadow(0 5px 8px rgba(23,36,59,.08))}
+    </style>
+  </defs>
+  <rect class="bg" width="1800" height="1320"/>
+  <text class="title" x="60" y="58">MindMetrics | UML Class Diagram</text>
+  <text class="subtitle" x="60" y="88">Local multi-user profiles · isolated CSV records · account-scoped summaries and study</text>
+
+  <!-- Class relationships are routed behind the class boxes. -->
+  <path class="rel" d="M 560 250 H 660"/><text class="relText" x="577" y="237">uses</text>
+  <path class="rel" d="M 1140 260 H 1260"/><text class="relText" x="1150" y="247">creates / lists</text>
+  <path class="rel" d="M 310 490 V 650"/><text class="relText" x="322" y="575">starts session</text>
+  <path class="rel" d="M 560 740 H 660"/><text class="relText" x="575" y="727">persists via</text>
+  <path class="relDash" d="M 900 510 V 660"/><text class="relText" x="912" y="595">resolves per-user CSV path</text>
+  <path class="rel" d="M 1140 790 H 1260"/><text class="relText" x="1150" y="777">reads / writes</text>
+  <path class="rel" d="M 500 990 V 1020 H 1480 V 960"/><text class="relText" x="780" y="1012">manages records for active profile</text>
+  <path class="relDash" d="M 1360 960 V 1040 H 530 V 1070"/><text class="relText" x="710" y="1033">summarizes</text>
+  <path class="relDash" d="M 1600 960 V 1050 H 1320 V 1070"/><text class="relText" x="1390" y="1043">masks and compares</text>
+
+  <!-- MindMetricsApp -->
+  <g class="cardShadow">
+    <rect class="box" x="60" y="120" width="500" height="370"/>
+    <path class="head" d="M74 120 H546 Q560 120 560 134 V170 H60 V134 Q60 120 74 120Z"/>
+    <text class="stereo" x="78" y="141">&lt;&lt; Swing UI &gt;&gt;</text><text class="name" x="78" y="163">MindMetricsApp</text>
+    <line class="divider" x1="60" y1="272" x2="560" y2="272"/>
+    <text class="member" x="82" y="202">- accountRepository: UserAccountRepository</text>
+    <text class="member" x="82" y="228">- activeAccount: UserAccount</text>
+    <text class="member" x="82" y="254">- tracker: TrackerService</text>
+    <text class="member" x="82" y="300">+ main(args: String[]): void</text>
+    <text class="member" x="82" y="326">- loginAccount(): void</text>
+    <text class="member" x="82" y="352">- createAccount(): void</text>
+    <text class="member" x="82" y="378">- openAccount(account): void</text>
+    <text class="member" x="82" y="404">- logout(): void</text>
+    <text class="member" x="82" y="430">- showWeekly(), showStudy(): void</text>
+    <text class="member" x="82" y="466">Logout returns to login; saved entries remain.</text>
+  </g>
+
+  <!-- UserAccountRepository -->
+  <g class="cardShadow">
+    <rect class="box" x="660" y="120" width="480" height="390"/>
+    <path class="head2" d="M674 120 H1126 Q1140 120 1140 134 V170 H660 V134 Q660 120 674 120Z"/>
+    <text class="stereo" x="678" y="141">&lt;&lt; local account storage &gt;&gt;</text><text class="name" x="678" y="163">UserAccountRepository</text>
+    <line class="divider" x1="660" y1="220" x2="1140" y2="220"/>
+    <text class="member" x="682" y="202">- usersDirectory: Path</text>
+    <line class="divider" x1="660" y1="246" x2="1140" y2="246"/>
+    <text class="member" x="682" y="276">+ listAccounts(): List&lt;UserAccount&gt;</text>
+    <text class="member" x="682" y="306">+ login(userId): UserAccount</text>
+    <text class="member" x="682" y="336">+ createAccount(userId, name): UserAccount</text>
+    <text class="member" x="682" y="366">+ getDailyLogFile(account): Path</text>
+    <text class="member" x="682" y="396">+ importLegacyData(file): void</text>
+    <text class="member" x="682" y="444">IDs are case-insensitive and unique.</text>
+    <text class="member" x="682" y="474">Each account folder holds its profile and CSV.</text>
+  </g>
+
+  <!-- UserAccount -->
+  <g class="cardShadow">
+    <rect class="box" x="1260" y="150" width="450" height="270"/>
+    <path class="head" d="M1274 150 H1696 Q1710 150 1710 164 V200 H1260 V164 Q1260 150 1274 150Z"/>
+    <text class="stereo" x="1278" y="171">&lt;&lt; immutable profile &gt;&gt;</text><text class="name" x="1278" y="193">UserAccount</text>
+    <line class="divider" x1="1260" y1="275" x2="1710" y2="275"/>
+    <text class="member" x="1282" y="232">- userId: String</text>
+    <text class="member" x="1282" y="258">- displayName: String</text>
+    <text class="member" x="1282" y="307">+ UserAccount(userId, displayName)</text>
+    <text class="member" x="1282" y="337">+ getUserId(): String</text>
+    <text class="member" x="1282" y="367">+ getDisplayName(): String</text>
+    <text class="member" x="1282" y="397">+ toString(): String</text>
+  </g>
+
+  <!-- TrackerService -->
+  <g class="cardShadow">
+    <rect class="box" x="60" y="650" width="500" height="340"/>
+    <path class="head" d="M74 650 H546 Q560 650 560 664 V700 H60 V664 Q60 650 74 650Z"/>
+    <text class="stereo" x="78" y="671">&lt;&lt; account-scoped service &gt;&gt;</text><text class="name" x="78" y="693">TrackerService</text>
+    <line class="divider" x1="60" y1="762" x2="560" y2="762"/>
+    <text class="member" x="82" y="732">- repository: LogRepository</text>
+    <text class="member" x="82" y="756">- logs: Map&lt;LocalDate, DailyLog&gt;</text>
+    <text class="member" x="82" y="792">+ getAll(): List&lt;DailyLog&gt;</text>
+    <text class="member" x="82" y="818">+ save(log): void</text>
+    <text class="member" x="82" y="844">+ update(oldDate, log): void</text>
+    <text class="member" x="82" y="870">+ delete(date): void</text>
+    <text class="member" x="82" y="896">+ between(start, end): List&lt;DailyLog&gt;</text>
+    <text class="member" x="82" y="944">Loads and persists only the logged-in account's records.</text>
+  </g>
+
+  <!-- LogRepository -->
+  <g class="cardShadow">
+    <rect class="box" x="660" y="660" width="480" height="290"/>
+    <path class="head2" d="M674 660 H1126 Q1140 660 1140 674 V710 H660 V674 Q660 660 674 660Z"/>
+    <text class="stereo" x="678" y="681">&lt;&lt; per-account persistence &gt;&gt;</text><text class="name" x="678" y="703">LogRepository</text>
+    <line class="divider" x1="660" y1="770" x2="1140" y2="770"/>
+    <text class="member" x="682" y="744">- file: Path</text>
+    <text class="member" x="682" y="800">+ load(): List&lt;DailyLog&gt;</text>
+    <text class="member" x="682" y="830">+ save(logs): void</text>
+    <text class="member" x="682" y="882">Reads and writes a versioned CSV per user.</text>
+    <text class="member" x="682" y="912">Never combines profiles' records.</text>
+  </g>
+
+  <!-- DailyLog -->
+  <g class="cardShadow">
+    <rect class="box" x="1260" y="610" width="450" height="350"/>
+    <path class="head" d="M1274 610 H1696 Q1710 610 1710 624 V660 H1260 V624 Q1260 610 1274 610Z"/>
+    <text class="stereo" x="1278" y="631">&lt;&lt; immutable model &gt;&gt;</text><text class="name" x="1278" y="653">DailyLog</text>
+    <line class="divider" x1="1260" y1="842" x2="1710" y2="842"/>
+    <text class="member" x="1282" y="692">- date: LocalDate</text>
+    <text class="member" x="1282" y="718">- sleepHours: double</text>
+    <text class="member" x="1282" y="744">- exerciseMinutes: int</text>
+    <text class="member" x="1282" y="770">- waterMilliliters: int</text>
+    <text class="member" x="1282" y="796">- studyHours: double</text>
+    <text class="member" x="1282" y="822">- stressRating, moodRating: int</text>
+    <text class="member" x="1282" y="874">+ DailyLog(date, sleep, exercise, water,</text>
+    <text class="member" x="1302" y="900">study, stress, mood)</text>
+    <text class="member" x="1282" y="930">+ getters; validates value ranges</text>
+  </g>
+
+  <!-- WeeklyAnalytics -->
+  <g class="cardShadow">
+    <rect class="box" x="230" y="1070" width="600" height="190"/>
+    <path class="head2" d="M244 1070 H816 Q830 1070 830 1084 V1120 H230 V1084 Q230 1070 244 1070Z"/>
+    <text class="stereo" x="248" y="1091">&lt;&lt; descriptive report &gt;&gt;</text><text class="name" x="248" y="1113">WeeklyAnalytics</text>
+    <text class="member" x="252" y="1155">+ summarize(logs, start, end): String</text>
+    <text class="member" x="252" y="1190">Summarizes only the active account's logged entries.</text>
+    <text class="member" x="252" y="1225">Reports coverage; missing days are not treated as zero.</text>
+  </g>
+
+  <!-- MissingDataStudy -->
+  <g class="cardShadow">
+    <rect class="box" x="970" y="1070" width="700" height="190"/>
+    <path class="head2" d="M984 1070 H1656 Q1670 1070 1670 1084 V1120 H970 V1084 Q970 1070 984 1070Z"/>
+    <text class="stereo" x="988" y="1091">&lt;&lt; missing-data comparison &gt;&gt;</text><text class="name" x="988" y="1113">MissingDataStudy</text>
+    <text class="member" x="992" y="1155">+ run(sourceRecords: List&lt;DailyLog&gt;): String</text>
+    <text class="member" x="992" y="1190">Masks one account's records and compares them with its baseline.</text>
+    <text class="member" x="992" y="1225">No data is shared between accounts during analysis.</text>
+  </g>
+
+  <text class="subtitle" x="60" y="1295">Account IDs select local profiles; they are not passwords. Logout returns to the login screen without deleting profile or log files.</text>
+</svg>
