@@ -23,7 +23,13 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
 
-/** Main window for the MindMetrics educational habit tracker. */
+/**
+ * Swing user interface for the MindMetrics educational habit tracker.
+ *
+ * The application reads and writes profiles and daily records under the local {@code data}
+ * directory. It is intended for reflection and education, not medical guidance.
+ * @author Elnatan Teaghes, and AI for Java Swing code generation
+ */
 public final class MindMetricsApp {
     private final JFrame frame = new JFrame("MindMetrics | Daily habit tracker");
     private final CardLayout screenLayout = new CardLayout();
@@ -48,6 +54,11 @@ public final class MindMetricsApp {
         showLoginScreen();
     }
 
+    /**
+     * Schedules application startup on Swing's event-dispatch thread.
+     *
+     * @param args command-line arguments; currently unused
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try {

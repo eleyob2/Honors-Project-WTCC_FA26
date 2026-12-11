@@ -6,12 +6,28 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 
-/** Compares simulated missing-log patterns against the records currently loaded from the CSV. */
+/**
+ * Compares simulated missing-record patterns against a supplied collection of daily logs.
+ *
+ * The unmasked records form the comparison baseline. This controlled exercise cannot determine
+ * the values of unrecorded days or establish how the results generalize to other data.
+ * @author Elnatan Teaghes
+ */
 public final class MissingDataStudy {
     private MissingDataStudy() { }
 
     private record Metric(String name, String unit, ToDoubleFunction<DailyLog> value) { }
 
+    /**
+     * Produces a report for scattered, weekend, and latest-seven-record masking patterns.
+     * At least eight records are required; otherwise the report explains the shortfall. For each
+     * metric, the report compares the source average, an observed-only average, and an average that
+     * treats masked records as zero, along with coverage and absolute error from the source average.
+     *
+     * @param sourceRecords records used as the full-data baseline
+     * @return formatted study report, including a minimum-data message when fewer than eight records exist
+     * @throws NullPointerException if the list or one of its records is {@code null}
+     */
     public static String run(List<DailyLog> sourceRecords) {
         List<DailyLog> full = sourceRecords.stream()
                 .sorted(Comparator.comparing(DailyLog::getDate)).toList();

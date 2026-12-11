@@ -8,15 +8,33 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Versioned CSV storage for daily logs. No profile or identifying fields are stored. */
+/**
+ * Reads and writes versioned CSV storage for daily logs.
+ *
+ * The file contains measurement records only; profile and identifying fields are not stored.
+ * Writes are staged through a sibling temporary file before replacing the target when possible.
+ * @author Elnatan Teaghes
+ */
 public final class LogRepository {
     private static final String HEADER = "MindMetricsCSV1,date,sleepHours,exerciseMinutes,waterMilliliters,studyHours,stressRating,moodRating";
     private final Path file;
 
+    /**
+     * Creates a repository for the given CSV path.
+     *
+     * @param file target CSV file; its parent directories are created when saving
+     * @throws NullPointerException if {@code file} is {@code null}
+     */
     public LogRepository(Path file) {
         this.file = file;
     }
 
+    /**
+     * Loads and validates every non-empty data row in the CSV file.
+     *
+     * @return records in file order, or an empty list if the file does not exist
+     * @throws IOException if the file cannot be read, has an invalid header, or contains malformed data
+     */
     public List<DailyLog> load() throws IOException {
         if (!Files.exists(file)) return new ArrayList<>();
         List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
@@ -40,6 +58,13 @@ public final class LogRepository {
         return logs;
     }
 
+    /**
+     * Replaces the CSV contents with the supplied records.
+     *
+     * @param logs records to write, in the order they should appear in the file
+     * @throws IOException if the target cannot be written or replaced
+     * @throws NullPointerException if {@code logs} or one of its elements is {@code null}
+     */
     public void save(List<DailyLog> logs) throws IOException {
         Path parent = file.toAbsolutePath().getParent();
         if (parent != null) Files.createDirectories(parent);

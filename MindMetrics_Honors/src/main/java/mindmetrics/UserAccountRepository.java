@@ -10,17 +10,35 @@ import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
 
-/** Stores local account profiles and provides an isolated daily-log file for each account. */
+/**
+ * Stores local account profiles and resolves an isolated daily-log file for each account.
+ *
+ * Profiles and CSV files are plain local files. User IDs select profiles but do not authenticate
+ * users, and this repository does not encrypt stored data.
+ * @author Elnatan Teaghes
+ */
 public final class UserAccountRepository {
     private static final String PROFILE_HEADER = "MindMetricsAccount1";
     private static final String PROFILE_FILENAME = "account.txt";
     private static final String LOG_FILENAME = "mindmetrics.csv";
     private final Path usersDirectory;
 
+    /**
+     * Creates a repository rooted at the directory that contains one folder per account.
+     *
+     * @param usersDirectory directory in which account folders are stored
+     * @throws NullPointerException if {@code usersDirectory} is {@code null}
+     */
     public UserAccountRepository(Path usersDirectory) {
         this.usersDirectory = usersDirectory;
     }
 
+    /**
+     * Reads all account profiles below the users directory and sorts them by normalized ID.
+     *
+     * @return saved accounts, or an empty list if the users directory does not exist
+     * @throws IOException if the directory is invalid or any account profile is malformed
+     */
     public List<UserAccount> listAccounts() throws IOException {
         if (!Files.exists(usersDirectory)) return List.of();
         if (!Files.isDirectory(usersDirectory)) {
@@ -40,6 +58,14 @@ public final class UserAccountRepository {
         return accounts;
     }
 
+    /**
+     * Loads the profile for an existing user ID.
+     *
+     * @param userId profile ID to look up; matching is case-insensitive
+     * @return the saved account profile
+     * @throws IllegalArgumentException if the ID is invalid
+     * @throws IOException if no profile exists or the saved profile is invalid
+     */
     public UserAccount login(String userId) throws IOException {
         String normalizedId = UserAccount.normalizeUserId(userId);
         Path directory = usersDirectory.resolve(normalizedId);
@@ -50,6 +76,15 @@ public final class UserAccountRepository {
         return readAccount(directory);
     }
 
+    /**
+     * Creates a new profile folder and writes its profile file.
+     *
+     * @param userId unique profile ID
+     * @param displayName name shown in the application
+     * @return the normalized account profile that was created
+     * @throws IllegalArgumentException if either value is invalid or the ID is already in use
+     * @throws IOException if the profile cannot be created or written
+     */
     public UserAccount createAccount(String userId, String displayName) throws IOException {
         UserAccount account = new UserAccount(userId, displayName);
         Files.createDirectories(usersDirectory);
@@ -69,12 +104,24 @@ public final class UserAccountRepository {
         }
     }
 
+    /**
+     * Resolves the CSV path belonging to an account.
+     *
+     * @param account account whose log path is requested
+     * @return path to that account's daily-log CSV, whether or not it exists yet
+     * @throws NullPointerException if {@code account} is {@code null}
+     */
     public Path getDailyLogFile(UserAccount account) {
         return usersDirectory.resolve(account.getUserId()).resolve(LOG_FILENAME);
     }
 
     /**
-     * Imports the old shared CSV into a one-time "legacy" profile without removing the source file.
+     * Imports an old shared CSV into a one-time {@code legacy} profile without removing the source.
+     * Import is skipped if the source is not a regular file or any account already exists.
+     *
+     * @param legacyFile path to the old shared CSV
+     * @throws IOException if account discovery, source loading, or import writing fails
+     * @throws IllegalArgumentException if a new {@code legacy} account cannot be created
      */
     public void importLegacyData(Path legacyFile) throws IOException {
         if (!Files.isRegularFile(legacyFile) || !listAccounts().isEmpty()) return;
